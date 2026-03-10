@@ -4,10 +4,16 @@ const bcrypt = require("bcrypt")
 const jwt = require("jsonwebtoken")
 const { Client, GatewayIntentBits } = require("discord.js")
 const bodyParser = require("body-parser")
+const path = require("path") // <-- added this
 
 const app = express()
 app.use(bodyParser.json())
 app.use(express.static("public"))
+
+// Serve index.html on root
+app.get("/", (req, res) => {
+    res.sendFile(path.join(__dirname, "public", "index.html"))
+})
 
 const SECRET = process.env.SECRET || "supersecret"
 
