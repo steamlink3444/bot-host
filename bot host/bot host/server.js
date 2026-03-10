@@ -4,33 +4,23 @@ const bcrypt = require("bcrypt")
 const jwt = require("jsonwebtoken")
 const { Client, GatewayIntentBits } = require("discord.js")
 const bodyParser = require("body-parser")
-const path = require("path") // <-- added this
+const path = require("path")
 
 const app = express()
 app.use(bodyParser.json())
 app.use(express.static("public"))
 
-// Serve index.html on root
+// Serve index.html at root
 app.get("/", (req, res) => {
     res.sendFile(path.join(__dirname, "public", "index.html"))
 })
 
 const SECRET = process.env.SECRET || "supersecret"
 
-// Database
+// Database setup
 const db = new sqlite3.Database("database.db")
-
-db.run(`CREATE TABLE IF NOT EXISTS users (
-    id INTEGER PRIMARY KEY,
-    username TEXT,
-    password TEXT
-)`)
-
-db.run(`CREATE TABLE IF NOT EXISTS bots (
-    id INTEGER PRIMARY KEY,
-    username TEXT,
-    token TEXT
-)`)
+db.run(`CREATE TABLE IF NOT EXISTS users (id INTEGER PRIMARY KEY, username TEXT, password TEXT)`)
+db.run(`CREATE TABLE IF NOT EXISTS bots (id INTEGER PRIMARY KEY, username TEXT, token TEXT)`)
 
 const runningBots = {}
 
@@ -79,11 +69,3 @@ app.post("/startbot",(req,res)=>{
 // Dynamic port for Render
 const PORT = process.env.PORT || 3000
 app.listen(PORT,()=>console.log(`Server running on port ${PORT}`))
-
-
-const path = require("path")
-
-app.get("/", (req, res) => {
-    res.sendFile(path.join(__dirname, "public", "index.html"))
-})
-
