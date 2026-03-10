@@ -1,0 +1,24 @@
+<h2>Bot Dashboard</h2>
+<input id="botToken" placeholder="Discord Bot Token">
+<button onclick="addBot()">Add Bot</button>
+<button onclick="startBot()">Start Bot</button>
+
+<script>
+async function addBot(){
+    await fetch("/addbot",{
+        method:"POST",
+        headers:{"Content-Type":"application/json"},
+        body:JSON.stringify({username:"user", token:botToken.value})
+    })
+    alert("Bot added")
+}
+
+async function startBot(){
+    await fetch("/startbot",{
+        method:"POST",
+        headers:{"Content-Type":"application/json"},
+        body:JSON.stringify({username:"user"})
+    })
+    alert("Bot started")
+}
+</script>
