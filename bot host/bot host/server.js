@@ -4,7 +4,6 @@ const bcrypt = require("bcrypt")
 const jwt = require("jsonwebtoken")
 const { Client, GatewayIntentBits } = require("discord.js")
 const bodyParser = require("body-parser")
-const path = require("path")
 
 const app = express()
 app.use(bodyParser.json())
@@ -12,6 +11,7 @@ app.use(express.static("public"))
 
 const SECRET = process.env.SECRET || "supersecret"
 
+// Database
 const db = new sqlite3.Database("database.db")
 
 db.run(`CREATE TABLE IF NOT EXISTS users (
@@ -70,6 +70,6 @@ app.post("/startbot",(req,res)=>{
     })
 })
 
-// Use dynamic port for Render
+// Dynamic port for Render
 const PORT = process.env.PORT || 3000
-app.listen(PORT, () => console.log(`Server running on port ${PORT}`))
+app.listen(PORT,()=>console.log(`Server running on port ${PORT}`))
